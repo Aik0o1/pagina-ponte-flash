@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flash das Promoções</title>
+<meta name="description" content="⚡ Promoções reais, cupons e descontos imperdíveis. Entre nos grupos do Flash das Promoções.">
+
+<!-- Open Graph / previews ao compartilhar o link -->
+<meta property="og:title" content="Flash das Promoções">
+<meta property="og:description" content="⚡ Promoções reais, cupons e descontos imperdíveis.">
+<meta property="og:image" content="imgs/banner.png">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="imgs/avatar.png" type="image/png">
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '873860442150297');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=873860442150297&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<style>
+  :root{
+    --gold-1: #e0ad1c;
+    --gold-2: #c9930f;
+    --ink: #1a1200;
+    --card-bg: #ffffff;
+    --card-sub: #6b6b6b;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--ink);
+  }
+
+  body{
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .phone{
+    width: 100%;
+    max-width: 460px;
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--gold-1), var(--gold-2));
+    padding: 20px 20px 60px;
+    position: relative;
+  }
+
+  @media (min-width: 480px){
+    body{ align-items: center; padding: 40px 16px; }
+    .phone{
+      min-height: 780px;
+      border-radius: 36px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+      overflow: hidden;
+    }
+  }
+
+  .topbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+  }
+
+  .icon-btn{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 244, 214, 0.55);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--ink);
+  }
+
+  .icon-btn svg{ width: 18px; height: 18px; }
+
+  .profile{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .avatar{
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(0,0,0,0.15);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    margin-bottom: 16px;
+    background: #000;
+  }
+
+  .profile h1{
+    margin: 0 0 8px;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .profile p{
+    margin: 0;
+    font-size: 15px;
+    color: rgba(26,18,0,0.75);
+    max-width: 320px;
+    line-height: 1.4;
+  }
+
+  .links{
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .link-card{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 14px 16px;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .link-card:active{
+    transform: scale(0.98);
+  }
+
+  .link-icon{
+    width: 36px;
+    height: 36px;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .link-icon svg{ width: 30px; height: 30px; }
+
+  .link-text{
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .link-title{
+    display: block;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .link-subtitle{
+    display: block;
+    font-size: 12.5px;
+    color: var(--card-sub);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .link-menu{
+    flex: 0 0 auto;
+    color: #9a9a9a;
+    font-size: 18px;
+    line-height: 1;
+    padding: 4px;
+  }
+
+  .toast{
+    position: fixed;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--ink);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 10;
+  }
+
+  .toast.show{
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  footer{
+    text-align: center;
+    margin-top: 40px;
+    font-size: 12px;
+    color: rgba(26,18,0,0.55);
+  }
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+  <div class="topbar">
+    <button class="icon-btn" aria-label="Flash das Promoções" title="Flash das Promoções">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+    </button>
+    <button class="icon-btn" id="shareBtn" aria-label="Compartilhar" title="Compartilhar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+    </button>
+  </div>
+
+  <div class="profile">
+    <img class="avatar" src="imgs/avatar.png" alt="Flash das Promoções">
+    <h1>Flash das Promoções</h1>
+    <p>⚡ Promoções reais, cupons e descontos imperdíveis.</p>
+  </div>
+
+  <div class="links" id="links"></div>
+
+  <footer>© <span id="year"></span> Flash das Promoções</footer>
+</div>
+
+<div class="toast" id="toast">Link copiado!</div>
+
+<script>
+  // Para adicionar um novo link, basta acrescentar um novo objeto neste array.
+  const links = [
+    {
+      title: "Flash das Promoções #1",
+      subtitle: "Comunidade do WhatsApp • Entrar grátis",
+      url: "https://chat.whatsapp.com/EWsk5ombL0G3vbhI71nn0K?s=sh&p=i&ilr=0&amv=2",
+      icon: "whatsapp"
+    }
+  ];
+
+  const icons = {
+    whatsapp: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#25D366"/><path d="M23.5 8.5A10.6 10.6 0 0 0 16.03 5.3c-5.85 0-10.6 4.75-10.6 10.6 0 1.87.49 3.7 1.42 5.31L5.3 26.7l5.63-1.48a10.58 10.58 0 0 0 5.1 1.3h.01c5.85 0 10.6-4.75 10.6-10.6 0-2.83-1.1-5.49-3.14-7.42Zm-7.47 16.3h-.01a8.8 8.8 0 0 1-4.49-1.23l-.32-.19-3.34.88.89-3.25-.21-.34a8.79 8.79 0 0 1-1.35-4.68c0-4.86 3.96-8.82 8.83-8.82 2.36 0 4.57.92 6.24 2.59a8.76 8.76 0 0 1 2.58 6.24c0 4.86-3.96 8.8-8.82 8.8Zm4.84-6.6c-.27-.13-1.57-.78-1.81-.86-.24-.09-.42-.13-.6.13-.18.27-.68.86-.84.04-.15-.18-.66-.24-1.25-.5-1.85-.82-3.05-2.94-3.14-3.08-.09-.13-.98-1.3-.98-2.48 0-1.18.62-1.76.84-2 .22-.24.48-.3.64-.3.16 0 .32 0 .46.01.15.01.35-.06.55.42.2.48.68 1.66.74 1.78.06.13.1.28.02.45-.09.18-.13.28-.26.43-.13.15-.27.34-.39.46-.13.13-.27.27-.11.53.15.27.68 1.12 1.46 1.81 1 .89 1.85 1.17 2.11 1.3.27.13.42.11.58-.07.15-.18.66-.77.84-1.03.18-.27.35-.22.59-.13.24.09 1.53.72 1.79.85.27.13.44.2.51.31.06.13.06.71-.2 1.39Z" fill="#fff"/></svg>`,
+    instagram: `<svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="9" fill="url(#ig)"/><defs><linearGradient id="ig" x1="0" y1="32" x2="32" y2="0"><stop offset="0" stop-color="#FED576"/><stop offset="0.26" stop-color="#F47133"/><stop offset="0.6" stop-color="#BC3081"/><stop offset="1" stop-color="#4C63D2"/></linearGradient></defs><circle cx="16" cy="16" r="6.2" stroke="#fff" stroke-width="2" fill="none"/><circle cx="23.2" cy="8.8" r="1.6" fill="#fff"/></svg>`,
+    link: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#333"/><path d="M13.5 17.5a4 4 0 0 0 5.66 0l2.34-2.34a4 4 0 1 0-5.66-5.66l-1 1" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M18.5 14.5a4 4 0 0 0-5.66 0l-2.34 2.34a4 4 0 1 0 5.66 5.66l1-1" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`
+  };
+
+  const container = document.getElementById("links");
+  links.forEach(link => {
+    const a = document.createElement("a");
+    a.className = "link-card";
+    a.href = link.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.innerHTML = `
+      <span class="link-icon">${icons[link.icon] || icons.link}</span>
+      <span class="link-text">
+        <span class="link-title">${link.title}</span>
+        <span class="link-subtitle">${link.subtitle}</span>
+      </span>
+      <span class="link-menu">⋮</span>
+    `;
+    a.addEventListener("click", () => {
+      if (typeof fbq === "function") {
+        fbq('track', 'Lead', { content_name: link.title });
+      }
+    });
+    container.appendChild(a);
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const shareBtn = document.getElementById("shareBtn");
+  const toast = document.getElementById("toast");
+  shareBtn.addEventListener("click", async () => {
+    const shareData = {
+      title: "Flash das Promoções",
+      text: "⚡ Promoções reais, cupons e descontos imperdíveis.",
+      url: window.location.href
+    };
+    if (navigator.share) {
+      try { await navigator.share(shareData); } catch (e) {}
+    } else {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 1800);
+      } catch (e) {}
+    }
+  });
+</script>
+
+</body>
+</html>
