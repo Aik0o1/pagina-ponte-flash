@@ -94,6 +94,16 @@ src="https://www.facebook.com/tr?id=873860442150297&ev=PageView&noscript=1"
     justify-content: center;
     cursor: pointer;
     color: var(--ink);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .icon-btn:hover{
+    background: rgba(255, 244, 214, 0.85);
+    transform: scale(1.08);
+  }
+
+  .icon-btn:active{
+    transform: scale(0.95);
   }
 
   .icon-btn svg{ width: 18px; height: 18px; }
@@ -112,9 +122,14 @@ src="https://www.facebook.com/tr?id=873860442150297&ev=PageView&noscript=1"
     border-radius: 50%;
     object-fit: cover;
     border: 3px solid rgba(0,0,0,0.15);
-    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
     margin-bottom: 16px;
     background: #000;
+    animation: avatarPulse 2.6s ease-in-out infinite;
+  }
+
+  @keyframes avatarPulse{
+    0%, 100%{ box-shadow: 0 6px 18px rgba(0,0,0,0.25), 0 0 0 0 rgba(255,221,89,0.55); }
+    50%{ box-shadow: 0 6px 18px rgba(0,0,0,0.25), 0 0 0 10px rgba(255,221,89,0); }
   }
 
   .profile h1{
@@ -147,11 +162,45 @@ src="https://www.facebook.com/tr?id=873860442150297&ev=PageView&noscript=1"
     padding: 14px 16px;
     text-decoration: none;
     box-shadow: 0 4px 14px rgba(0,0,0,0.12);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid transparent;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: cardIn 0.5s ease forwards;
+    animation-delay: var(--delay, 0s);
+  }
+
+  @keyframes cardIn{
+    to{ opacity: 1; transform: translateY(0); }
+  }
+
+  .link-card::after{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(115deg, transparent, rgba(255,255,255,0.55), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+    pointer-events: none;
+  }
+
+  .link-card:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(0,0,0,0.22);
+    border-color: rgba(224,173,28,0.5);
+  }
+
+  .link-card:hover::after{
+    left: 130%;
   }
 
   .link-card:active{
-    transform: scale(0.98);
+    transform: translateY(-1px) scale(0.98);
   }
 
   .link-icon{
@@ -163,7 +212,15 @@ src="https://www.facebook.com/tr?id=873860442150297&ev=PageView&noscript=1"
     justify-content: center;
   }
 
-  .link-icon svg{ width: 30px; height: 30px; }
+  .link-icon svg{
+    width: 30px;
+    height: 30px;
+    transition: transform 0.25s ease;
+  }
+
+  .link-card:hover .link-icon svg{
+    transform: scale(1.12) rotate(-4deg);
+  }
 
   .link-text{
     flex: 1 1 auto;
@@ -272,12 +329,13 @@ src="https://www.facebook.com/tr?id=873860442150297&ev=PageView&noscript=1"
   };
 
   const container = document.getElementById("links");
-  links.forEach(link => {
+  links.forEach((link, index) => {
     const a = document.createElement("a");
     a.className = "link-card";
     a.href = link.url;
     a.target = "_blank";
     a.rel = "noopener";
+    a.style.setProperty("--delay", `${0.15 + index * 0.1}s`);
     a.innerHTML = `
       <span class="link-icon">${icons[link.icon] || icons.link}</span>
       <span class="link-text">
