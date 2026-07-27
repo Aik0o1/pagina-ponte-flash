@@ -344,10 +344,20 @@ src="https://www.facebook.com/tr?id=873860442150297&ev=PageView&noscript=1"
       </span>
       <span class="link-menu">⋮</span>
     `;
-    a.addEventListener("click", () => {
+    a.addEventListener("click", (e) => {
+      // Deixa o navegador seguir o comportamento padrão em cliques com modificadoras
+      // (ctrl/cmd/shift/botão do meio abrindo em nova aba) — só interceptamos o clique normal.
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
       if (typeof fbq === "function") {
         fbq('track', 'Lead', { content_name: link.title });
       }
+      // Pequeno atraso para dar tempo do evento sair antes do navegador trocar de página
+      // (em navegadores in-app, como Instagram/Facebook, o redirecionamento instantâneo
+      // pode cortar a requisição do Pixel antes dela chegar ao Facebook).
+      setTimeout(() => {
+        window.location.href = link.url;
+      }, 300);
     });
     container.appendChild(a);
   });
