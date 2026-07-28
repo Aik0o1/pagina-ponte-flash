@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Flash das Promoções</title>
-<meta name="description" content="⚡ Promoções, cupons e descontos imperdíveis. Entre nos grupos do Flash das Promoções.">
+<title>Flash das Promoções | Grupo VIP no WhatsApp</title>
+<meta name="description" content="⚡ Ofertas garimpadas a dedo, cupons exclusivos e alertas de promoção relâmpago direto no seu WhatsApp. Entre grátis no grupo VIP.">
 
 <!-- Open Graph / previews ao compartilhar o link -->
-<meta property="og:title" content="Flash das Promoções">
-<meta property="og:description" content="⚡ Promoções, cupons e descontos imperdíveis.">
+<meta property="og:title" content="Flash das Promoções | Grupo VIP no WhatsApp">
+<meta property="og:description" content="⚡ Ofertas garimpadas a dedo, cupons exclusivos e alertas de promoção relâmpago direto no seu WhatsApp.">
 <meta property="og:image" content="imgs/banner.png">
 <meta property="og:type" content="website">
 
@@ -34,11 +34,15 @@ src="https://www.facebook.com/tr?id=873860442150297&ev=PageView&noscript=1"
 
 <style>
   :root{
-    --gold-1: #e0ad1c;
-    --gold-2: #c9930f;
-    --ink: #1a1200;
-    --card-bg: #ffffff;
-    --card-sub: #6b6b6b;
+    --gold: #f5b301;
+    --gold-dim: #c98f02;
+    --bg-0: #0c0803;
+    --bg-1: #17100a;
+    --card-bg: #1b130a;
+    --card-border: rgba(245,179,1,0.18);
+    --text-dim: #b8ac9c;
+    --whatsapp: #25D366;
+    --whatsapp-dark: #1ea952;
   }
 
   *{ box-sizing: border-box; }
@@ -46,214 +50,285 @@ src="https://www.facebook.com/tr?id=873860442150297&ev=PageView&noscript=1"
   html, body{
     margin: 0;
     padding: 0;
-    height: 100%;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--ink);
+    background: var(--bg-0);
   }
 
   body{
     display: flex;
     justify-content: center;
-    align-items: flex-start;
   }
 
-  .phone{
+  .page{
     width: 100%;
-    max-width: 460px;
+    max-width: 480px;
     min-height: 100vh;
-    background: linear-gradient(160deg, var(--gold-1), var(--gold-2));
-    padding: 20px 20px 60px;
     position: relative;
+    overflow: hidden;
+    background: var(--bg-0);
   }
 
-  @media (min-width: 480px){
-    body{ align-items: center; padding: 40px 16px; }
-    .phone{
-      min-height: 780px;
-      border-radius: 36px;
-      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
-      overflow: hidden;
-    }
+  .glow{
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 480px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(245,179,1,0.35), rgba(245,179,1,0) 70%);
+    pointer-events: none;
   }
 
-  .topbar{
+  .container{
+    position: relative;
+    padding: 28px 22px 50px;
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
     align-items: center;
-    margin-bottom: 28px;
+    text-align: center;
   }
 
-  .icon-btn{
-    width: 40px;
-    height: 40px;
+  .share-btn{
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    background: rgba(255, 244, 214, 0.55);
-    border: none;
+    background: rgba(245,179,1,0.12);
+    border: 1px solid var(--card-border);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    color: var(--ink);
+    color: var(--gold);
     transition: transform 0.2s ease, background 0.2s ease;
   }
 
-  .icon-btn:hover{
-    background: rgba(255, 244, 214, 0.85);
-    transform: scale(1.08);
-  }
+  .share-btn:hover{ background: rgba(245,179,1,0.22); transform: scale(1.08); }
+  .share-btn svg{ width: 16px; height: 16px; }
 
-  .icon-btn:active{
-    transform: scale(0.95);
-  }
-
-  .icon-btn svg{ width: 18px; height: 18px; }
-
-  .profile{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    margin-bottom: 28px;
-  }
-
-  .avatar{
-    width: 110px;
-    height: 110px;
+  .logo{
+    width: 92px;
+    height: 92px;
     border-radius: 50%;
     object-fit: cover;
-    border: 3px solid rgba(0,0,0,0.15);
-    margin-bottom: 16px;
-    background: #000;
-    animation: avatarPulse 2.6s ease-in-out infinite;
+    border: 2px solid rgba(245,179,1,0.4);
+    margin-bottom: 18px;
+    animation: logoPulse 2.6s ease-in-out infinite;
   }
 
-  @keyframes avatarPulse{
-    0%, 100%{ box-shadow: 0 6px 18px rgba(0,0,0,0.25), 0 0 0 0 rgba(255,221,89,0.55); }
-    50%{ box-shadow: 0 6px 18px rgba(0,0,0,0.25), 0 0 0 10px rgba(255,221,89,0); }
+  @keyframes logoPulse{
+    0%, 100%{ box-shadow: 0 0 0 0 rgba(245,179,1,0.45); }
+    50%{ box-shadow: 0 0 0 12px rgba(245,179,1,0); }
   }
 
-  .profile h1{
-    margin: 0 0 8px;
-    font-size: 24px;
+  .badge{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(245,179,1,0.12);
+    border: 1px solid rgba(245,179,1,0.5);
+    color: var(--gold);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 7px 16px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+
+  h1.title{
+    margin: 0 0 14px;
+    font-size: 34px;
+    line-height: 1.08;
+    font-weight: 900;
+    letter-spacing: 0.01em;
+    color: var(--gold);
+    text-shadow: 0 2px 20px rgba(245,179,1,0.3);
+  }
+
+  .subtitle{
+    margin: 0 0 22px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #e9e1d2;
+    max-width: 340px;
+  }
+
+  .subtitle strong{ color: var(--gold); }
+
+  .pills{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+
+  .pill{
+    border: 1px solid rgba(245,179,1,0.4);
+    color: var(--gold);
+    background: rgba(245,179,1,0.06);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 8px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .cta{
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(160deg, var(--whatsapp), var(--whatsapp-dark));
+    color: #fff;
+    font-size: 17px;
     font-weight: 800;
-    color: var(--ink);
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    padding: 18px 20px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(37,211,102,0.35);
+    animation: ctaPulse 2.4s ease-in-out infinite;
+    transition: transform 0.15s ease;
   }
 
-  .profile p{
-    margin: 0;
-    font-size: 18px;
-    color: rgba(26,18,0,0.75);
+  .cta:active{ transform: scale(0.98); }
+
+  @keyframes ctaPulse{
+    0%, 100%{ box-shadow: 0 10px 30px rgba(37,211,102,0.35); }
+    50%{ box-shadow: 0 10px 40px rgba(37,211,102,0.6); }
+  }
+
+  .cta svg{ width: 24px; height: 24px; flex: 0 0 auto; }
+
+  .cta-note{
+    margin: 12px 0 22px;
+    font-size: 12.5px;
+    color: var(--text-dim);
     max-width: 320px;
     line-height: 1.4;
   }
 
-  .links{
+  .cta-note strong{ color: #d8cdb9; }
+
+  .trust-row{
     display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  .link-card{
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    background: var(--card-bg);
-    border-radius: 14px;
-    padding: 14px 16px;
-    text-decoration: none;
-    box-shadow: 0 8px 22px rgba(0,0,0,0.28);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    position: relative;
-    overflow: hidden;
-    border: 1px solid transparent;
-    opacity: 0;
-    transform: translateY(14px);
-    animation: cardIn 0.5s ease forwards;
-    animation-delay: var(--delay, 0s);
-  }
-
-  @keyframes cardIn{
-    to{ opacity: 1; transform: translateY(0); }
-  }
-
-  .link-card::after{
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -60%;
-    width: 40%;
-    height: 100%;
-    background: linear-gradient(115deg, transparent, rgba(255,255,255,0.55), transparent);
-    transform: skewX(-20deg);
-    transition: left 0.6s ease;
-    pointer-events: none;
-  }
-
-  .link-card:hover{
-    transform: translateY(-4px);
-    box-shadow: 0 16px 34px rgba(0,0,0,0.35);
-    border-color: rgba(224,173,28,0.5);
-  }
-
-  .link-card:hover::after{
-    left: 130%;
-  }
-
-  .link-card:active{
-    transform: translateY(-1px) scale(0.98);
-  }
-
-  .link-icon{
-    width: 46px;
-    height: 46px;
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
+    gap: 20px;
+    margin-bottom: 26px;
+    flex-wrap: wrap;
     justify-content: center;
   }
 
-  .link-icon svg{
-    width: 46px;
-    height: 46px;
-    transition: transform 0.25s ease;
-  }
-
-  .link-card:hover .link-icon svg{
-    transform: scale(1.12) rotate(-4deg);
-  }
-
-  .link-text{
-    flex: 1 1 auto;
-    min-width: 0;
-    text-align: center;
-  }
-
-  .link-title{
-    display: block;
-    font-weight: 700;
-    font-size: 16px;
-    color: var(--ink);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .link-subtitle{
-    display: block;
+  .trust-item{
+    display: flex;
+    align-items: center;
+    gap: 6px;
     font-size: 12.5px;
-    color: var(--card-sub);
-    margin-top: 2px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-weight: 600;
+    color: var(--text-dim);
   }
 
-  .link-menu{
+  .trust-item svg{ width: 15px; height: 15px; color: var(--gold); flex: 0 0 auto; }
+
+  .live-card{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 30px;
+    text-align: left;
+  }
+
+  .live-dot{
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #2ecc71;
     flex: 0 0 auto;
-    color: #9a9a9a;
-    font-size: 18px;
-    line-height: 1;
-    padding: 4px;
+    box-shadow: 0 0 0 0 rgba(46,204,113,0.6);
+    animation: liveDot 1.8s ease-in-out infinite;
+  }
+
+  @keyframes liveDot{
+    0%, 100%{ box-shadow: 0 0 0 0 rgba(46,204,113,0.55); }
+    50%{ box-shadow: 0 0 0 6px rgba(46,204,113,0); }
+  }
+
+  .live-text{ font-size: 12.5px; }
+
+  .live-text strong{
+    display: block;
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    margin-bottom: 2px;
+  }
+
+  .live-text span{ color: var(--text-dim); }
+
+  .section-title{
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    margin: 0 0 18px;
+  }
+
+  .benefits-grid{
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+
+  .benefit-card{
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 16px 14px;
+    text-align: left;
+  }
+
+  .benefit-icon{
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(160deg, var(--gold), var(--gold-dim));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    font-size: 16px;
+  }
+
+  .benefit-card h3{
+    margin: 0 0 4px;
+    font-size: 12.5px;
+    letter-spacing: 0.03em;
+    color: #fff;
+  }
+
+  .benefit-card p{
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--text-dim);
+  }
+
+  footer{
+    font-size: 11.5px;
+    color: rgba(184,172,156,0.6);
   }
 
   .toast{
@@ -261,11 +336,12 @@ src="https://www.facebook.com/tr?id=873860442150297&ev=PageView&noscript=1"
     left: 50%;
     bottom: 30px;
     transform: translateX(-50%) translateY(20px);
-    background: var(--ink);
-    color: #fff;
+    background: var(--gold);
+    color: #1a1200;
     padding: 10px 18px;
     border-radius: 999px;
     font-size: 13px;
+    font-weight: 700;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.25s ease, transform 0.25s ease;
@@ -276,74 +352,106 @@ src="https://www.facebook.com/tr?id=873860442150297&ev=PageView&noscript=1"
     opacity: 1;
     transform: translateX(-50%) translateY(0);
   }
-
-  footer{
-    text-align: center;
-    margin-top: 40px;
-    font-size: 12px;
-    color: rgba(26,18,0,0.55);
-  }
 </style>
 </head>
 <body>
 
-<div class="phone">
+<div class="page">
+  <div class="glow"></div>
 
-  <div class="topbar">
-    <button class="icon-btn" aria-label="Flash das Promoções" title="Flash das Promoções">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
-    </button>
-    <button class="icon-btn" id="shareBtn" aria-label="Compartilhar" title="Compartilhar">
+  <div class="container">
+    <button class="share-btn" id="shareBtn" aria-label="Compartilhar" title="Compartilhar">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
     </button>
+
+    <img class="logo" src="imgs/avatar.png" alt="Flash das Promoções">
+
+    <span class="badge">⚡ GRUPO VIP NO WHATSAPP</span>
+
+    <h1 class="title">FLASH<br>DAS PROMOÇÕES</h1>
+
+    <p class="subtitle">Ofertas que você <strong>quer</strong>, economia que você <strong>merece</strong> — direto no seu WhatsApp.</p>
+
+    <div class="pills">
+      <span class="pill">OFERTAS GARIMPADAS A DEDO</span>
+      <span class="pill">CUPONS EXCLUSIVOS VIP</span>
+      <span class="pill">ALERTAS DE OFERTAS RELÂMPAGO</span>
+      <span class="pill">FRETE GRÁTIS SELECIONADO</span>
+    </div>
+
+    <div id="ctaContainer" style="width:100%; display:flex; flex-direction:column; align-items:center;"></div>
+
+    <div class="trust-row">
+      <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>Gratuito</span>
+      <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Seguro</span>
+      <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Sem spam</span>
+    </div>
+
+    <div class="live-card">
+      <span class="live-dot"></span>
+      <span class="live-text">
+        <strong>COMUNIDADE ATIVA TODOS OS DIAS</strong>
+        <span>Novas ofertas, cupons e alertas postados o dia inteiro.</span>
+      </span>
+    </div>
+
+    <h2 class="section-title">O QUE TE ESPERA NO GRUPO VIP:</h2>
+
+    <div class="benefits-grid">
+      <div class="benefit-card">
+        <div class="benefit-icon">🛒</div>
+        <h3>OFERTAS REAIS</h3>
+        <p>Só produtos com desconto de verdade.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">%</div>
+        <h3>CUPONS VIP</h3>
+        <p>Cupons exclusivos que ninguém vê no feed.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">⚡</div>
+        <h3>OFERTAS RELÂMPAGO</h3>
+        <p>Alerta na hora, antes de acabar o estoque.</p>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-icon">🚚</div>
+        <h3>FRETE GRÁTIS</h3>
+        <p>Seleção diária com frete zero.</p>
+      </div>
+    </div>
+
+    <footer>Flash das Promoções · © <span id="year"></span></footer>
   </div>
-
-  <div class="profile">
-    <img class="avatar" src="imgs/avatar.png" alt="Flash das Promoções">
-    <h1>Flash das Promoções</h1>
-    <p>⚡ Promoções, cupons e descontos imperdíveis.</p>
-  </div>
-
-  <div class="links" id="links"></div>
-
-  <footer>© <span id="year"></span> Flash das Promoções</footer>
 </div>
 
 <div class="toast" id="toast">Link copiado!</div>
 
 <script>
-  // Para adicionar um novo link, basta acrescentar um novo objeto neste array.
+  // Para adicionar um novo link/CTA, basta acrescentar um novo objeto neste array.
   const links = [
     {
-      title: "Flash das Promoções #1",
-      subtitle: "Comunidade do WhatsApp • Entrar grátis",
+      title: "QUERO ENTRAR NO GRUPO VIP!",
+      note: 'Você será levado ao WhatsApp. Toque em "Entrar no grupo" para confirmar sua participação.',
       url: "https://chat.whatsapp.com/EWsk5ombL0G3vbhI71nn0K?s=sh&p=i&ilr=0&amv=2",
       icon: "whatsapp"
     }
   ];
 
   const icons = {
-    whatsapp: `<svg viewBox="0 0 512 512"><circle cx="256" cy="256" r="256" fill="#25D366"/><path fill="#fff" transform="translate(32,0)" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.9 34.9 55.9 81.2 55.8 130.5 0 101.8-84.9 184.6-186.7 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>`,
+    whatsapp: `<svg viewBox="0 0 448 512" fill="#fff"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.9 34.9 55.9 81.2 55.8 130.5 0 101.8-84.9 184.6-186.7 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>`,
     instagram: `<svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="9" fill="url(#ig)"/><defs><linearGradient id="ig" x1="0" y1="32" x2="32" y2="0"><stop offset="0" stop-color="#FED576"/><stop offset="0.26" stop-color="#F47133"/><stop offset="0.6" stop-color="#BC3081"/><stop offset="1" stop-color="#4C63D2"/></linearGradient></defs><circle cx="16" cy="16" r="6.2" stroke="#fff" stroke-width="2" fill="none"/><circle cx="23.2" cy="8.8" r="1.6" fill="#fff"/></svg>`,
     link: `<svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#333"/><path d="M13.5 17.5a4 4 0 0 0 5.66 0l2.34-2.34a4 4 0 1 0-5.66-5.66l-1 1" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M18.5 14.5a4 4 0 0 0-5.66 0l-2.34 2.34a4 4 0 1 0 5.66 5.66l1-1" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>`
   };
 
-  const container = document.getElementById("links");
+  const ctaContainer = document.getElementById("ctaContainer");
   links.forEach((link, index) => {
     const a = document.createElement("a");
-    a.className = "link-card";
+    a.className = "cta";
     a.href = link.url;
     a.target = "_blank";
     a.rel = "noopener";
-    a.style.setProperty("--delay", `${0.15 + index * 0.1}s`);
-    a.innerHTML = `
-      <span class="link-icon">${icons[link.icon] || icons.link}</span>
-      <span class="link-text">
-        <span class="link-title">${link.title}</span>
-        <span class="link-subtitle">${link.subtitle}</span>
-      </span>
-      <span class="link-menu">⋮</span>
-    `;
+    if (index > 0) a.style.marginTop = "14px";
+    a.innerHTML = `${icons[link.icon] || icons.link} ${link.title}`;
     a.addEventListener("click", (e) => {
       // Deixa o navegador seguir o comportamento padrão em cliques com modificadoras
       // (ctrl/cmd/shift/botão do meio abrindo em nova aba) — só interceptamos o clique normal.
@@ -359,7 +467,14 @@ src="https://www.facebook.com/tr?id=873860442150297&ev=PageView&noscript=1"
         window.location.href = link.url;
       }, 300);
     });
-    container.appendChild(a);
+    ctaContainer.appendChild(a);
+
+    if (link.note) {
+      const note = document.createElement("p");
+      note.className = "cta-note";
+      note.innerHTML = link.note.replace(/"([^"]+)"/, '"<strong>$1</strong>"');
+      ctaContainer.appendChild(note);
+    }
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();
@@ -369,7 +484,7 @@ src="https://www.facebook.com/tr?id=873860442150297&ev=PageView&noscript=1"
   shareBtn.addEventListener("click", async () => {
     const shareData = {
       title: "Flash das Promoções",
-      text: "⚡ Promoções, cupons e descontos imperdíveis.",
+      text: "⚡ Ofertas garimpadas a dedo, cupons exclusivos e alertas de promoção relâmpago direto no seu WhatsApp.",
       url: window.location.href
     };
     if (navigator.share) {
