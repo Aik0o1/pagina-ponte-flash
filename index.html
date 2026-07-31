@@ -87,7 +87,7 @@ src="https://www.facebook.com/tr?id=873860442150297&ev=PageView&noscript=1"
 
   .container{
     position: relative;
-    padding: 26px 20px 46px;
+    padding: 18px 20px 36px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -118,7 +118,7 @@ src="https://www.facebook.com/tr?id=873860442150297&ev=PageView&noscript=1"
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 22px;
+    margin-bottom: 14px;
   }
 
   .mini-brand img{
@@ -137,8 +137,8 @@ src="https://www.facebook.com/tr?id=873860442150297&ev=PageView&noscript=1"
   }
 
   h1.choose-title{
-    margin: 0 0 30px;
-    font-size: 38px;
+    margin: 0 0 18px;
+    font-size: 32px;
     line-height: 1.05;
     color: #fff;
   }
@@ -149,7 +149,7 @@ src="https://www.facebook.com/tr?id=873860442150297&ev=PageView&noscript=1"
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 34px;
+    gap: 22px;
   }
 
   .group-card{
@@ -163,7 +163,7 @@ src="https://www.facebook.com/tr?id=873860442150297&ev=PageView&noscript=1"
     display: block;
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 21 / 9;
     border-radius: 16px;
     overflow: hidden;
     background-size: cover;
@@ -227,6 +227,9 @@ src="https://www.facebook.com/tr?id=873860442150297&ev=PageView&noscript=1"
     font-size: 22px;
     color: #fff;
     line-height: 1.05;
+    -webkit-text-stroke: 1px rgba(0,0,0,0.9);
+    paint-order: stroke fill;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.7);
   }
 
   .group-art-text p{
@@ -250,6 +253,23 @@ src="https://www.facebook.com/tr?id=873860442150297&ev=PageView&noscript=1"
     opacity: 0.16;
   }
 
+  .group-paw-badge{
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 2px solid rgba(255,255,255,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    transform: rotate(-12deg);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  }
+
   .group-cta{
     display: flex;
     align-items: center;
@@ -257,8 +277,8 @@ src="https://www.facebook.com/tr?id=873860442150297&ev=PageView&noscript=1"
     gap: 10px;
     width: 100%;
     max-width: 420px;
-    margin-top: 12px;
-    padding: 15px 18px;
+    margin-top: 10px;
+    padding: 13px 18px;
     border-radius: 12px;
     text-decoration: none;
     color: #fff;
@@ -290,7 +310,7 @@ src="https://www.facebook.com/tr?id=873860442150297&ev=PageView&noscript=1"
   .trust-row{
     display: flex;
     gap: 20px;
-    margin-top: 36px;
+    margin-top: 22px;
     flex-wrap: wrap;
     justify-content: center;
   }
@@ -380,14 +400,15 @@ src="https://www.facebook.com/tr?id=873860442150297&ev=PageView&noscript=1"
       url: "https://chat.whatsapp.com/EWsk5ombL0G3vbhI71nn0K?s=sh&p=i&ilr=0&amv=2"
     },
     {
-      title: "FLASH DAS PROMOÇÕES - PET",
+      title: "FLASH DAS PROMOÇÕES - PET 🐶🐱",
       description: "Promoções, achadinhos e cupons pra quem tem pet em casa.",
-      tag: "PET",
+      tag: "🐾 PET",
       tagColor: "#3aa0ff",
       art: "url('imgs/pet.jpeg')",
       pet: false,
+      pawBadge: true,
       color: "blue",
-      caption: "Grupo pet · entrada gratuita",
+      caption: "🐾 Grupo pet · entrada gratuita",
       url: "https://chat.whatsapp.com/HTs6gtv5fXZ3pHFP4QeR0f?s=sh&p=i&ilr=0&amv=2"
     }
   ];
@@ -406,11 +427,14 @@ src="https://www.facebook.com/tr?id=873860442150297&ev=PageView&noscript=1"
       ? `<div style="position:absolute; inset:0; background: linear-gradient(160deg, #0f2942, #061420);"></div><div class="group-pet-art">${pawIcon}</div><div class="group-art-overlay"></div>`
       : `<div class="group-art-overlay"></div>`;
 
+    const pawBadge = group.pawBadge ? `<span class="group-paw-badge">🐾</span>` : "";
+
     card.innerHTML = `
       <a class="group-art" href="${group.url}" target="_blank" rel="noopener" style="background-image:${group.art || "none"}">
         ${artInner}
         <span class="group-tag"><span class="group-tag-dot" style="background:${group.tagColor}"></span>${group.tag}</span>
         <img class="group-brand" src="imgs/avatar.png" alt="">
+        ${pawBadge}
         <span class="group-art-text">
           <h3 class="display">${group.title}</h3>
           <p>${group.description}</p>
