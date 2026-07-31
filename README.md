@@ -4,9 +4,13 @@ Página "escolha seu grupo" para reunir os canais de WhatsApp do **Flash das Pro
 
 ## Estrutura
 
-- `index.html` — página inteira (HTML + CSS + JS em um único arquivo, sem build).
+- `index.html` — página principal, com os dois cards (Geral e Pet).
+- `pets/index.html` — página isolada só com o card do grupo Pet, acessível em `/pets`. É uma cópia independente da principal (mesmo estilo, mesmo Pixel), só que com o array `groups` filtrado para ter só o grupo Pet.
 - `imgs/avatar.png` — foto de perfil (usada como marca d'água nos cards e ícone da aba).
-- `imgs/banner.png` — imagem de fundo do card "Geral" e do preview ao compartilhar o link (Open Graph).
+- `imgs/banner.png` — imagem de fundo do card "Geral".
+- `imgs/pet.jpeg` — imagem de fundo do card "Pet".
+
+Se editar algo visual (cor, texto genérico, CSS) na página principal e quiser refletir em `/pets`, é preciso replicar a mudança nos dois arquivos — eles não compartilham código, já que é um site 100% estático sem build.
 
 ## Como adicionar um novo grupo
 

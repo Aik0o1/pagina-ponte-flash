@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flash das Promoções | Escolha seu grupo</title>
+<meta name="description" content="⚡ Escolha seu grupo VIP no WhatsApp: ofertas gerais ou promoções para o seu pet. Entrada grátis.">
+
+<!-- Open Graph / previews ao compartilhar o link -->
+<meta property="og:title" content="Flash das Promoções | Escolha seu grupo">
+<meta property="og:description" content="⚡ Escolha seu grupo VIP no WhatsApp: ofertas gerais ou promoções para o seu pet. Entrada grátis.">
+<meta property="og:image" content="../imgs/pet.jpeg">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="../imgs/avatar.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '873860442150297');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=873860442150297&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<style>
+  :root{
+    --gold: #f5b301;
+    --gold-dim: #c98f02;
+    --bg-0: #0a0705;
+    --card-bg: #171310;
+    --card-border: rgba(245,179,1,0.16);
+    --text-dim: #a89f92;
+    --green: #25D366;
+    --green-dark: #1ea952;
+    --blue: #3aa0ff;
+    --blue-dark: #1c74d1;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-0);
+  }
+
+  body{ display: flex; justify-content: center; }
+
+  .display{
+    font-family: "Anton", "Arial Narrow", sans-serif;
+    text-transform: uppercase;
+  }
+
+  .page{
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-0);
+  }
+
+  .glow{
+    position: absolute;
+    top: -140px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 480px;
+    height: 380px;
+    background: radial-gradient(circle, rgba(245,179,1,0.28), rgba(245,179,1,0) 70%);
+    pointer-events: none;
+  }
+
+  .container{
+    position: relative;
+    padding: 18px 20px 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .share-btn{
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(245,179,1,0.12);
+    border: 1px solid var(--card-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--gold);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .share-btn:hover{ background: rgba(245,179,1,0.22); transform: scale(1.08); }
+  .share-btn svg{ width: 16px; height: 16px; }
+
+  .mini-brand{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .mini-brand img{
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(245,179,1,0.4);
+  }
+
+  .mini-brand span{
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #e9e1d2;
+  }
+
+  h1.choose-title{
+    margin: 0 0 18px;
+    font-size: 32px;
+    line-height: 1.05;
+    color: #fff;
+  }
+
+  h1.choose-title .gold{ color: var(--gold); }
+
+  .groups{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .group-card{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .group-art{
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 21 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    text-decoration: none;
+    border: 1px solid var(--card-border);
+  }
+
+  .group-art-overlay{
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.35) 55%, rgba(0,0,0,0.1) 100%);
+  }
+
+  .group-tag{
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(10,7,5,0.7);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+
+  .group-tag-dot{
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+  }
+
+  .group-brand{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255,255,255,0.35);
+    background: #000;
+  }
+
+  .group-art-text{
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 14px;
+    text-align: left;
+  }
+
+  .group-art-text h3{
+    margin: 0 0 4px;
+    font-size: 22px;
+    color: #fff;
+    line-height: 1.05;
+    -webkit-text-stroke: 1px rgba(0,0,0,0.9);
+    paint-order: stroke fill;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.7);
+  }
+
+  .group-art-text p{
+    margin: 0;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.4;
+  }
+
+  .group-pet-art{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .group-pet-art svg{
+    width: 62%;
+    height: 62%;
+    opacity: 0.16;
+  }
+
+  .group-paw-badge{
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 2px solid rgba(255,255,255,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    transform: rotate(-12deg);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+  }
+
+  .group-cta{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 420px;
+    margin-top: 10px;
+    padding: 13px 18px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #fff;
+    font-size: 15px;
+    letter-spacing: 0.03em;
+    transition: transform 0.15s ease;
+  }
+
+  .group-cta:active{ transform: scale(0.98); }
+  .group-cta svg{ width: 18px; height: 18px; flex: 0 0 auto; }
+
+  .group-cta.green{
+    background: linear-gradient(160deg, var(--green), var(--green-dark));
+    box-shadow: 0 10px 26px rgba(37,211,102,0.35);
+  }
+
+  .group-cta.blue{
+    background: linear-gradient(160deg, var(--blue), var(--blue-dark));
+    box-shadow: 0 10px 26px rgba(58,160,255,0.35);
+  }
+
+  .group-caption{
+    margin: 10px 0 0;
+    font-size: 11.5px;
+    color: var(--text-dim);
+    letter-spacing: 0.02em;
+  }
+
+  .trust-row{
+    display: flex;
+    gap: 20px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .trust-item{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-dim);
+  }
+
+  .trust-item svg{ width: 15px; height: 15px; color: var(--gold); flex: 0 0 auto; }
+
+  footer{
+    margin-top: 28px;
+    font-size: 11.5px;
+    color: rgba(168,159,146,0.6);
+  }
+
+  .toast{
+    position: fixed;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--gold);
+    color: #1a1200;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 10;
+  }
+
+  .toast.show{
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="glow"></div>
+
+  <div class="container">
+    <button class="share-btn" id="shareBtn" aria-label="Compartilhar" title="Compartilhar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+    </button>
+
+    <div class="mini-brand">
+      <img src="../imgs/avatar.png" alt="Flash das Promoções">
+      <span>FLASH DAS PROMOÇÕES</span>
+    </div>
+
+    <h1 class="choose-title display">ESCOLHA<br>SEU <span class="gold">GRUPO</span></h1>
+
+    <div class="groups" id="groups"></div>
+
+    <div class="trust-row">
+      <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>Gratuito</span>
+      <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Seguro</span>
+      <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Sem spam</span>
+    </div>
+
+    <footer>Flash das Promoções · © <span id="year"></span></footer>
+  </div>
+</div>
+
+<div class="toast" id="toast">Link copiado!</div>
+
+<script>
+  // Página isolada — mostra apenas o grupo Pet. Para editar, mexa neste array.
+  const groups = [
+    {
+      title: "FLASH DAS PROMOÇÕES - PET 🐶🐱",
+      description: "Promoções, achadinhos e cupons pra quem tem pet em casa.",
+      tag: "🐾 PET",
+      tagColor: "#3aa0ff",
+      art: "url('../imgs/pet.jpeg')",
+      pet: false,
+      pawBadge: true,
+      color: "blue",
+      caption: "🐾 Grupo pet · entrada gratuita",
+      url: "https://chat.whatsapp.com/HTs6gtv5fXZ3pHFP4QeR0f?s=sh&p=i&ilr=0&amv=2"
+    }
+  ];
+
+  const whatsappIcon = `<svg viewBox="0 0 448 512" fill="#fff"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.9 34.9 55.9 81.2 55.8 130.5 0 101.8-84.9 184.6-186.7 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>`;
+
+  const pawIcon = `<svg viewBox="0 0 512 512" fill="#fff"><path d="M226.5 92.9c14.3 42.9-.3 86.2-32.6 96.8s-70.1-15.6-84.4-58.5.3-86.2 32.6-96.8 70.1 15.6 84.4 58.5zM100.4 198.6c18.9 32.4 14.3 70.1-10.2 84.1s-59.7-.9-78.5-33.3S-2.6 179.3 21.9 165.3s59.7.9 78.5 33.3zm307.4-101.8c32.3-10.6 66.9 12.5 84.4 96.8 14.3 42.9-15.7 78.5-84.4 58.5-32.3-10.6-46.9-53.9-32.6-96.8s52.1-69.1 84.4-58.5zm101.8 143.3c24.5 14 29.1 51.7 10.2 84.1s-54 47.3-78.5 33.3-29.1-51.7-10.2-84.1 54-47.3 78.5-33.3zM256 224c48 0 93.9 33.2 112 65.5 15.4 27.5 32 55.2 32 87.5 0 32-24 65-64 65-32 0-48-16-80-16s-48 16-80 16c-40 0-64-33-64-65 0-32.3 16.6-60 32-87.5 18.1-32.3 64-65.5 112-65.5z"/></svg>`;
+
+  const groupsContainer = document.getElementById("groups");
+
+  groups.forEach(group => {
+    const card = document.createElement("div");
+    card.className = "group-card";
+
+    const artInner = group.pet
+      ? `<div style="position:absolute; inset:0; background: linear-gradient(160deg, #0f2942, #061420);"></div><div class="group-pet-art">${pawIcon}</div><div class="group-art-overlay"></div>`
+      : `<div class="group-art-overlay"></div>`;
+
+    const pawBadge = group.pawBadge ? `<span class="group-paw-badge">🐾</span>` : "";
+
+    card.innerHTML = `
+      <a class="group-art" href="${group.url}" target="_blank" rel="noopener" style="background-image:${group.art || "none"}">
+        ${artInner}
+        <span class="group-tag"><span class="group-tag-dot" style="background:${group.tagColor}"></span>${group.tag}</span>
+        <img class="group-brand" src="../imgs/avatar.png" alt="">
+        ${pawBadge}
+        <span class="group-art-text">
+          <h3 class="display">${group.title}</h3>
+          <p>${group.description}</p>
+        </span>
+      </a>
+      <a class="group-cta ${group.color}" href="${group.url}" target="_blank" rel="noopener">
+        ${whatsappIcon}<span class="display">ENTRAR NO GRUPO →</span>
+      </a>
+      <p class="group-caption">${group.caption}</p>
+    `;
+
+    card.querySelectorAll("a").forEach(a => {
+      a.addEventListener("click", (e) => {
+        // Deixa o navegador seguir o comportamento padrão em cliques com modificadoras
+        // (ctrl/cmd/shift/botão do meio abrindo em nova aba) — só interceptamos o clique normal.
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        if (typeof fbq === "function") {
+          fbq('track', 'Lead', { content_name: group.title });
+        }
+        // Pequeno atraso para dar tempo do evento sair antes do navegador trocar de página
+        // (em navegadores in-app, como Instagram/Facebook, o redirecionamento instantâneo
+        // pode cortar a requisição do Pixel antes dela chegar ao Facebook).
+        setTimeout(() => {
+          window.location.href = group.url;
+        }, 300);
+      });
+    });
+
+    groupsContainer.appendChild(card);
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const shareBtn = document.getElementById("shareBtn");
+  const toast = document.getElementById("toast");
+  shareBtn.addEventListener("click", async () => {
+    const shareData = {
+      title: "Flash das Promoções",
+      text: "⚡ Grupo VIP de promoções para o seu pet, direto no WhatsApp.",
+      url: window.location.href
+    };
+    if (navigator.share) {
+      try { await navigator.share(shareData); } catch (e) {}
+    } else {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 1800);
+      } catch (e) {}
+    }
+  });
+</script>
+
+</body>
+</html>
