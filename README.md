@@ -1,29 +1,34 @@
 # Flash das Promoções — Página Ponte
 
-Página estilo Linktree para reunir os links dos grupos (WhatsApp, Instagram etc.) do **Flash das Promoções**.
+Página "escolha seu grupo" para reunir os canais de WhatsApp do **Flash das Promoções** (geral e pet).
 
 ## Estrutura
 
 - `index.html` — página inteira (HTML + CSS + JS em um único arquivo, sem build).
-- `imgs/avatar.png` — foto de perfil (círculo no topo).
-- `imgs/banner.png` — imagem usada no preview ao compartilhar o link (Open Graph).
+- `imgs/avatar.png` — foto de perfil (usada como marca d'água nos cards e ícone da aba).
+- `imgs/banner.png` — imagem de fundo do card "Geral" e do preview ao compartilhar o link (Open Graph).
 
-## Como adicionar um novo link
+## Como adicionar um novo grupo
 
-Abra `index.html` e procure pelo array `links` dentro da tag `<script>`:
+Abra `index.html` e procure pelo array `groups` dentro da tag `<script>`:
 
 ```js
-const links = [
+const groups = [
   {
-    title: "Flash das Promoções #1",
-    subtitle: "Comunidade do WhatsApp • Entrar grátis",
-    url: "https://chat.whatsapp.com/...",
-    icon: "whatsapp"
+    title: "FLASH DAS PROMOÇÕES",
+    description: "Ofertas garimpadas a dedo, cupons exclusivos e alertas relâmpago.",
+    tag: "GERAL",
+    tagColor: "#2ecc71",
+    art: "url('imgs/banner.png')",   // imagem de fundo do card, ou null
+    pet: false,                       // true usa o ícone de pata em vez de imagem
+    color: "green",                   // "green" ou "blue" (cor do botão)
+    caption: "Grupo geral · entrada gratuita",
+    url: "https://chat.whatsapp.com/..."
   }
 ];
 ```
 
-Basta copiar o bloco `{ ... }` e colar outro logo abaixo, separado por vírgula, trocando `title`, `subtitle` e `url`. Ícones disponíveis: `whatsapp`, `instagram`, `link` (genérico).
+Basta copiar um bloco `{ ... }` e colar outro logo abaixo, separado por vírgula, trocando os campos. Se quiser usar uma foto própria em vez do ícone de pata, coloque a imagem em `imgs/` e aponte `art: "url('imgs/sua-imagem.png')"`.
 
 ## Facebook Pixel (Meta Ads)
 
