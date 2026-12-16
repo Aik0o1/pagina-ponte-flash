@@ -1,38 +1,39 @@
-# Flash das Promoções — Página Ponte
+# Achadinhos da Bela — Página Ponte
 
-Página "escolha seu grupo" para reunir os canais de WhatsApp do **Flash das Promoções** (geral e pet).
+Página de entrada do grupo VIP de WhatsApp **Achadinhos da Bela** (beleza, maquiagem, perfume, cabelo e moda). É pra onde os anúncios e a bio apontam: a pessoa vê a marca e clica em "Entrar no grupo grátis".
+
+## Identidade visual
+
+- **Cores** (tiradas do logo): rosa `#f03c7e`, rosa escuro `#d81f64`, laranja das sacolas `#ff6a1f`, texto ameixa `#2b0a12`, fundo creme rosado `#fff6f9`. Estão como variáveis no `:root` do `index.html`.
+- **Fontes** (Google Fonts): `Pacifico` para o nome da marca (mesmo estilo cursivo do logo) e `Poppins` para o resto.
 
 ## Estrutura
 
-- `index.html` — página principal, com os dois cards (Geral e Pet).
-- `pets/index.html` — página isolada só com o card do grupo Pet, acessível em `/pets`. É uma cópia independente da principal (mesmo estilo, mesmo Pixel), só que com o array `groups` filtrado para ter só o grupo Pet.
-- `imgs/avatar.png` — foto de perfil (usada como marca d'água nos cards e ícone da aba).
-- `imgs/banner.png` — imagem de fundo do card "Geral".
-- `imgs/pet.jpeg` — imagem de fundo do card "Pet".
+- `index.html` — a página inteira (site 100% estático, sem build).
+- `imgs/bela.jpg` — arte principal do card (foto + logo).
+- `imgs/avatar-bela.png` — foto de perfil redonda do topo e ícone da aba.
+- `imgs/og-bela.jpg` — imagem que aparece no preview quando o link é compartilhado (WhatsApp, Instagram etc.).
 
-Se editar algo visual (cor, texto genérico, CSS) na página principal e quiser refletir em `/pets`, é preciso replicar a mudança nos dois arquivos — eles não compartilham código, já que é um site 100% estático sem build.
+## Link do grupo
 
-## Como adicionar um novo grupo
-
-Abra `index.html` e procure pelo array `groups` dentro da tag `<script>`:
+Abra `index.html`, procure o array `groups` dentro da tag `<script>` e troque o `url` pelo link de convite do grupo:
 
 ```js
 const groups = [
   {
-    title: "FLASH DAS PROMOÇÕES",
-    description: "Ofertas garimpadas a dedo, cupons exclusivos e alertas relâmpago.",
-    tag: "GERAL",
-    tagColor: "#2ecc71",
-    art: "url('imgs/banner.png')",   // imagem de fundo do card, ou null
-    pet: false,                       // true usa o ícone de pata em vez de imagem
-    color: "green",                   // "green" ou "blue" (cor do botão)
-    caption: "Grupo geral · entrada gratuita",
-    url: "https://chat.whatsapp.com/..."
+    title: "Achadinhos da Bela",
+    description: "Maquiagem, perfume, cabelo, skincare e moda com desconto de verdade — direto no seu WhatsApp.",
+    tag: "GRUPO VIP · ABERTO",
+    art: "url('imgs/bela.jpg')",        // imagem do card (quadrada)
+    chips: ["💄 Maquiagem", "🌸 Perfumes", "💇‍♀️ Cabelo", "👗 Moda"],
+    icon: "whatsapp",                   // "whatsapp" ou "telegram"
+    caption: "Entrada gratuita · vagas limitadas",
+    url: "https://chat.whatsapp.com/..." // link de convite do grupo
   }
 ];
 ```
 
-Basta copiar um bloco `{ ... }` e colar outro logo abaixo, separado por vírgula, trocando os campos. Se quiser usar uma foto própria em vez do ícone de pata, coloque a imagem em `imgs/` e aponte `art: "url('imgs/sua-imagem.png')"`.
+Pra ter mais de um grupo (ex.: um de perfumes e outro de moda), copie um bloco `{ ... }` e cole outro logo abaixo, separado por vírgula.
 
 ## Facebook Pixel (Meta Ads)
 
