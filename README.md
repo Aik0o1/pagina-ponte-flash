@@ -1,6 +1,6 @@
-# Achadinhos da Bela — Página Ponte
+# Achadinhos Bela — Página Ponte
 
-Página de entrada do grupo VIP de WhatsApp **Achadinhos da Bela** (beleza, maquiagem, perfume, cabelo e moda). É pra onde os anúncios e a bio apontam: a pessoa vê a marca e clica em "Entrar no grupo grátis".
+Página de entrada do grupo VIP de WhatsApp **Achadinhos Bela** (beleza, maquiagem, perfume, cabelo e moda). É pra onde os anúncios e a bio apontam: a pessoa vê a marca e clica em "Entrar no grupo grátis".
 
 ## Identidade visual
 
@@ -10,9 +10,9 @@ Página de entrada do grupo VIP de WhatsApp **Achadinhos da Bela** (beleza, maqu
 ## Estrutura
 
 - `index.html` — a página inteira (site 100% estático, sem build).
-- `imgs/bela.jpg` — arte principal do card (foto + logo).
-- `imgs/avatar-bela.png` — foto de perfil redonda do topo e ícone da aba.
-- `imgs/og-bela.jpg` — imagem que aparece no preview quando o link é compartilhado (WhatsApp, Instagram etc.).
+- `imgs/logo-achadinhos-bela.jpg` — arte principal do card (logo Achadinhos Bela).
+- `imgs/avatar-achadinhos-bela.png` — foto de perfil redonda do topo e ícone da aba.
+- `imgs/og-achadinhos-bela.jpg` — imagem que aparece no preview quando o link é compartilhado (WhatsApp, Instagram etc.).
 
 ## Link do grupo
 
@@ -21,10 +21,10 @@ Abra `index.html`, procure o array `groups` dentro da tag `<script>` e troque o 
 ```js
 const groups = [
   {
-    title: "Achadinhos da Bela",
+    title: "Achadinhos Bela",
     description: "Maquiagem, perfume, cabelo, skincare e moda com desconto de verdade — direto no seu WhatsApp.",
     tag: "GRUPO VIP · ABERTO",
-    art: "url('imgs/bela.jpg')",        // imagem do card (quadrada)
+    art: "url('imgs/logo-achadinhos-bela.jpg')",        // imagem do card (quadrada)
     chips: ["💄 Maquiagem", "🌸 Perfumes", "💇‍♀️ Cabelo", "👗 Moda"],
     icon: "whatsapp",                   // "whatsapp" ou "telegram"
     caption: "Entrada gratuita · vagas limitadas",
